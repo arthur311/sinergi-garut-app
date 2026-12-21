@@ -65,18 +65,24 @@ class HalamanMasuk extends StatefulWidget {
 }
 
 class _HalamanMasukState extends State<HalamanMasuk> {
-  final _e = TextEditingController(), _s = TextEditingController();
+  final _e = TextEditingController(), _s = TextEditingController(), _gulir = ScrollController();
   String? _galat;
   @override
   void dispose() {
     _e.dispose();
     _s.dispose();
+    _gulir.dispose();
     super.dispose();
   }
 
+  void _keAtas() => _gulir.animateTo(0, duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
+
   void _masuk(Gudang g) {
     final nav = Navigator.of(context), r = g.masuk(_e.text, _s.text);
-    if (r != null) return setState(() => _galat = r);
+    if (r != null) {
+      setState(() => _galat = r);
+      return _keAtas();
+    }
     widget.kembali && g.peran == Peran.wisatawan ? nav.pop() : nav.popUntil((r) => r.isFirst);
   }
 
@@ -86,7 +92,7 @@ class _HalamanMasukState extends State<HalamanMasuk> {
     const demo = ['wisatawan@demo.com', 'pemilik@demo.com', 'penginapan@demo.com', 'guide@demo.com', 'admin@demo.com', 'asep@demo.com'];
     return Scaffold(
       appBar: AppBar(title: Text(tr('Masuk', 'Sign in'))),
-      body: ListView(padding: const EdgeInsets.all(16), children: [
+      body: ListView(controller: _gulir, padding: const EdgeInsets.all(16), children: [
         if (widget.pesan != null) Padding(padding: const EdgeInsets.only(bottom: 14), child: Kotak(widget.pesan!)),
         if (_galat != null) Padding(padding: const EdgeInsets.only(bottom: 14), child: Kotak(_galat!, nada: Nada.galat)),
         Isian('email', 'Email', _e, papan: TextInputType.emailAddress),
@@ -109,11 +115,14 @@ class _HalamanMasukState extends State<HalamanMasuk> {
                 leading: Avatar(a.nama, jari: 20),
                 title: Text('${a.peran.nama}${a.status == StatusAkun.menunggu ? ' (${tr('belum disetujui', 'not approved')})' : ''}', style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
                 subtitle: Text(a.email),
-                onTap: () => setState(() {
-                  _e.text = a.email;
-                  _s.text = 'demo1234';
-                  _galat = null;
-                }),
+                onTap: () {
+                  setState(() {
+                    _e.text = a.email;
+                    _s.text = 'demo1234';
+                    _galat = null;
+                  });
+                  _keAtas();
+                },
               ),
           ]),
         ),

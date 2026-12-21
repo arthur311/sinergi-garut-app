@@ -14,9 +14,13 @@ const uang = TextStyle(fontWeight: FontWeight.w700, fontSize: 15, color: hijau);
 
 void kilat(BuildContext c, String t) => ScaffoldMessenger.of(c)
   ..clearSnackBars()
-  ..showSnackBar(SnackBar(content: Text(t)));
+  ..showSnackBar(SnackBar(duration: const Duration(milliseconds: 2500), content: Text(t)));
 
-Future<T?> buka<T>(BuildContext c, Widget w) => Navigator.of(c).push<T>(MaterialPageRoute(builder: (_) => w));
+Future<T?> buka<T>(BuildContext c, Widget w) {
+  // Pemberitahuan lama jangan sampai menutupi tombol di layar baru.
+  ScaffoldMessenger.of(c).clearSnackBars();
+  return Navigator.of(c).push<T>(MaterialPageRoute(builder: (_) => w));
+}
 
 IconData ikonJenis(Jenis j) => switch (j) { Jenis.wisata => Icons.confirmation_number_outlined, Jenis.penginapan => Icons.hotel_outlined, Jenis.guide => Icons.explore_outlined };
 

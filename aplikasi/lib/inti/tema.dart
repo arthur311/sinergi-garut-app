@@ -16,9 +16,9 @@ ThemeData temaApp() {
     scaffoldBackgroundColor: latar,
     materialTapTargetSize: MaterialTapTargetSize.padded,
     appBarTheme: const AppBarTheme(backgroundColor: hijau, foregroundColor: Colors.white, centerTitle: false),
-    filledButtonTheme: FilledButtonThemeData(style: FilledButton.styleFrom(minimumSize: const Size(64, 48), padding: isi, shape: bentuk, textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14))),
-    outlinedButtonTheme: OutlinedButtonThemeData(style: OutlinedButton.styleFrom(minimumSize: const Size(64, 48), padding: isi, shape: bentuk, side: const BorderSide(color: hijau, width: 1.5), textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14))),
-    textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(minimumSize: const Size(48, 48), textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14))),
+    filledButtonTheme: FilledButtonThemeData(style: FilledButton.styleFrom(minimumSize: const Size(64, 48), padding: isi, shape: bentuk, textStyle: const TextStyle(fontFamily: 'Roboto', fontWeight: FontWeight.w700, fontSize: 14))),
+    outlinedButtonTheme: OutlinedButtonThemeData(style: OutlinedButton.styleFrom(minimumSize: const Size(64, 48), padding: isi, shape: bentuk, side: const BorderSide(color: hijau, width: 1.5), textStyle: const TextStyle(fontFamily: 'Roboto', fontWeight: FontWeight.w700, fontSize: 14))),
+    textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(minimumSize: const Size(48, 48), textStyle: const TextStyle(fontFamily: 'Roboto', fontWeight: FontWeight.w700, fontSize: 14))),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: Colors.white,
