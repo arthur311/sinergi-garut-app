@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=375, maximum-scale=1">
+<title>Sinergi Pariwisata Garut – Pratinjau</title>
+<style>
+  :root {
+    --hijau: #2b4efb;
+    --hijau-muda: #6b8afd;
+    --latar: #f5f7ff;
+    --kartu: #ffffff;
+    --teks: #1a1a2e;
+    --teks2: #4a4a6a;
+    --merah: #c0392b;
+    --kuning: #f39c12;
+    --biru: #2b4efb;
+    --radius: 14px;
+    --shadow: 0 2px 12px rgba(43,78,251,0.10);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #c8d0f0; font-family: 'Segoe UI', system-ui, sans-serif; display: flex; flex-wrap: wrap; gap: 20px; padding: 20px; justify-content: center; }
+  h1.judul-halaman { width: 100%; text-align: center; color: #fff; font-size: 22px; padding: 16px 0 8px; text-shadow: 0 1px 4px rgba(0,0,0,.4); }
+  p.subjudul { width: 100%; text-align: center; color: #e0ede6; font-size: 13px; margin-bottom: 10px; }
+
+  /* Phone frame */
+  .phone { width: 375px; background: var(--latar); border-radius: 32px; overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,.35); position: relative; display: flex; flex-direction: column; }
+  .phone-label { text-align: center; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; padding: 5px 0; letter-spacing: .5px; }
+  .screen { flex: 1; overflow-y: auto; overflow-x: hidden; max-height: 780px; background: var(--latar); }
+  .screen::-webkit-scrollbar { width: 3px; }
+  .screen::-webkit-scrollbar-thumb { background: var(--hijau-muda); border-radius: 2px; }
+
+  /* Status bar */
+  .statusbar { background: var(--hijau); display: flex; justify-content: space-between; align-items: center; padding: 6px 16px; font-size: 11px; color: #fff; }
+
+  /* Appbar */
+  .appbar { background: var(--hijau); padding: 12px 16px 14px; }
+  .appbar h2 { color: #fff; font-size: 18px; }
+  .appbar p { color: #b8c8ff; font-size: 12px; }
+
+  /* Search bar */
+  .searchbar { background: rgba(255,255,255,.18); border-radius: 24px; padding: 8px 14px; display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+  .searchbar input { background: none; border: none; outline: none; color: #fff; font-size: 14px; flex: 1; }
+  .searchbar input::placeholder { color: rgba(255,255,255,.7); }
+
+  /* Bottom nav */
+  .bottomnav { background: #fff; border-top: 1px solid #e0ede6; display: flex; }
+  .bn-item { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 8px 0 6px; cursor: pointer; color: #9ab99a; font-size: 10px; gap: 2px; }
+  .bn-item.active { color: var(--hijau); }
+  .bn-icon { font-size: 20px; }
+
+  /* Kartu layanan */
+  .layanan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 14px 0; }
+  .layanan-kartu { background: var(--kartu); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; box-shadow: var(--shadow); cursor: pointer; }
+  .layanan-kartu .ikon { font-size: 28px; }
+  .layanan-kartu span { font-size: 12px; font-weight: 600; color: var(--teks); text-align: center; }
+
+  /* Section header */
+  .sec-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 14px 6px; }
+  .sec-header h3 { font-size: 15px; font-weight: 700; color: var(--teks); }
+  .sec-header a { font-size: 12px; color: var(--hijau); }
+
+  /* Kartu penginapan horizontal scroll */
+  .hscroll { display: flex; gap: 12px; padding: 0 14px 14px; overflow-x: auto; }
+  .hscroll::-webkit-scrollbar { height: 3px; }
+  .hscroll::-webkit-scrollbar-thumb { background: var(--hijau-muda); }
+  .h-kartu { min-width: 160px; background: var(--kartu); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); flex-shrink: 0; }
+  .h-kartu img { width: 100%; height: 90px; object-fit: cover; }
+  .h-kartu-body { padding: 8px 10px 10px; }
+  .h-kartu-body h4 { font-size: 13px; font-weight: 700; color: var(--teks); }
+  .h-kartu-body .lokasi { font-size: 11px; color: var(--teks2); margin: 2px 0 4px; }
+  .h-kartu-body .harga { font-size: 12px; color: var(--hijau); font-weight: 700; }
+
+  /* List kartu vertikal */
+  .vlist { display: flex; flex-direction: column; gap: 10px; padding: 0 14px 14px; }
+  .v-kartu { background: var(--kartu); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; gap: 0; }
+  .v-kartu img { width: 90px; height: 90px; object-fit: cover; flex-shrink: 0; }
+  .v-kartu-body { padding: 10px 12px; flex: 1; }
+  .v-kartu-body h4 { font-size: 14px; font-weight: 700; color: var(--teks); }
+  .v-kartu-body .lokasi { font-size: 11px; color: var(--teks2); margin: 2px 0 4px; }
+  .v-kartu-body .harga { font-size: 13px; color: var(--hijau); font-weight: 700; }
+  .badge { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 20px; font-weight: 600; }
+  .badge-hijau { background: #eef1ff; color: var(--hijau); }
+  .badge-kuning { background: #fff3cd; color: #856404; }
+  .badge-merah { background: #fdecea; color: var(--merah); }
+  .badge-biru { background: #e3f2fd; color: var(--biru); }
+
+  /* Hero banner */
+  .hero { background: linear-gradient(160deg, var(--hijau) 0%, #1a3eeb 100%); padding: 24px 16px 20px; }
+  .hero h2 { color: #fff; font-size: 22px; font-weight: 700; line-height: 1.3; }
+  .hero p { color: #b8c8ff; font-size: 13px; margin-top: 6px; }
+
+  /* Full width image */
+  .banner-img { width: 100%; height: 160px; object-fit: cover; }
+
+  /* Button */
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 24px; font-size: 14px; font-weight: 700; border: none; cursor: pointer; text-align: center; }
+  .btn-hijau { background: var(--hijau); color: #fff; }
+  .btn-outline { background: transparent; border: 2px solid var(--hijau); color: var(--hijau); }
+  .btn-block { display: block; width: 100%; padding: 14px; font-size: 15px; border-radius: 12px; }
+  .btn-merah { background: var(--merah); color: #fff; }
+  .btn-sm { padding: 7px 14px; font-size: 12px; border-radius: 20px; }
+
+  /* Form */
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--teks2); margin-bottom: 5px; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px 13px; border: 1.5px solid #d0ddd0; border-radius: 10px; font-size: 14px; color: var(--teks); background: #fff; outline: none; }
+  .form-group input:focus, .form-group select:focus { border-color: var(--hijau); }
+
+  /* Detail layar */
+  .detail-img { width: 100%; height: 220px; object-fit: cover; }
+  .detail-body { padding: 16px; }
+  .detail-body h2 { font-size: 20px; font-weight: 700; color: var(--teks); }
+  .detail-row { display: flex; justify-content: space-between; align-items: center; margin: 8px 0; }
+  .detail-harga { font-size: 22px; font-weight: 800; color: var(--hijau); }
+  .detail-desc { font-size: 13px; color: var(--teks2); line-height: 1.6; margin: 10px 0; }
+  .info-row { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid #eef1ff; font-size: 13px; color: var(--teks2); }
+  .info-row strong { color: var(--teks); }
+
+  /* Chip filter */
+  .chip-row { display: flex; gap: 8px; padding: 10px 14px; overflow-x: auto; }
+  .chip-row::-webkit-scrollbar { display: none; }
+  .chip { padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; border: 1.5px solid var(--hijau); color: var(--hijau); background: #fff; white-space: nowrap; cursor: pointer; }
+  .chip.active { background: var(--hijau); color: #fff; }
+
+  /* Pembayaran */
+  .info-box { background: #eef1ff; border-radius: 12px; padding: 14px; margin: 12px 0; }
+  .info-box p { font-size: 13px; color: var(--teks); line-height: 1.6; }
+  .total-box { background: var(--hijau); border-radius: 12px; padding: 14px; display: flex; justify-content: space-between; align-items: center; color: #fff; }
+  .total-box .label { font-size: 13px; opacity: .85; }
+  .total-box .nilai { font-size: 20px; font-weight: 800; }
+
+  /* Pesanan kartu */
+  .order-kartu { background: var(--kartu); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
+  .order-kartu .header { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  .order-kartu .nama { font-size: 15px; font-weight: 700; color: var(--teks); }
+  .order-kartu .tanggal { font-size: 11px; color: var(--teks2); }
+  .order-kartu .detail { font-size: 12px; color: var(--teks2); margin: 4px 0; }
+  .order-kartu .footer { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+
+  /* E-tiket */
+  .etiket-box { background: var(--kartu); border-radius: var(--radius); margin: 14px; padding: 20px; box-shadow: var(--shadow); }
+  .etiket-header { text-align: center; border-bottom: 1px dashed #c5cdff; padding-bottom: 14px; margin-bottom: 14px; }
+  .etiket-header h3 { color: var(--hijau); font-size: 18px; }
+  .etiket-header .kode { font-size: 24px; font-weight: 900; color: var(--teks); letter-spacing: 2px; }
+  .etiket-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #eef1ff; font-size: 13px; }
+  .etiket-row span:first-child { color: var(--teks2); }
+  .etiket-row span:last-child { font-weight: 700; color: var(--teks); }
+  .qr-box { text-align: center; padding: 16px 0 8px; }
+  .qr-box .qr { width: 100px; height: 100px; background: #eee; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 10px; color: #999; }
+
+  /* Admin */
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px; }
+  .stat-kartu { background: var(--kartu); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
+  .stat-kartu .angka { font-size: 28px; font-weight: 900; color: var(--hijau); }
+  .stat-kartu .label { font-size: 11px; color: var(--teks2); margin-top: 2px; }
+  .stat-kartu.full { grid-column: 1 / -1; }
+
+  /* Login */
+  .login-screen { padding: 0; }
+  .login-hero { background: linear-gradient(160deg, var(--hijau) 0%, #1a3eeb 100%); padding: 40px 24px 32px; text-align: center; }
+  .login-hero h2 { color: #fff; font-size: 24px; font-weight: 800; }
+  .login-hero p { color: #b8c8ff; font-size: 13px; margin-top: 6px; }
+  .login-form { padding: 24px 20px; }
+
+  /* Rekomendasi */
+  .rekomendasi-banner { background: linear-gradient(135deg, #2b4efb, #1a3eeb); border-radius: var(--radius); margin: 0 14px 14px; padding: 16px; color: #fff; }
+  .rekomendasi-banner h3 { font-size: 16px; font-weight: 700; }
+  .rekomendasi-banner p { font-size: 12px; opacity: .85; margin-top: 4px; }
+
+  /* Fasilitas chips */
+  .fasilitas-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .fasilitas-chip { font-size: 11px; background: rgba(255,255,255,.2); border-radius: 20px; padding: 4px 10px; color: #fff; }
+
+  /* Upload area */
+  .upload-area { border: 2px dashed var(--hijau-muda); border-radius: 12px; padding: 24px; text-align: center; margin: 10px 0; }
+  .upload-area p { font-size: 13px; color: var(--teks2); margin-top: 8px; }
+
+  /* Konfirmasi admin */
+  .konfirmasi-kartu { background: var(--kartu); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
+  .konfirmasi-kartu img { width: 100%; height: 140px; object-fit: cover; border-radius: 10px; margin: 8px 0; }
+
+  /* Pemilik dashboard */
+  .data-kartu { background: var(--kartu); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); display: flex; gap: 10px; }
+  .data-kartu img { width: 70px; height: 70px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
+  .data-kartu-body { flex: 1; }
+  .data-kartu-body h4 { font-size: 14px; font-weight: 700; color: var(--teks); }
+  .data-kartu-body .sub { font-size: 11px; color: var(--teks2); margin: 2px 0 6px; }
+  .action-row { display: flex; gap: 6px; }
+
+  /* Akun layar */
+  .akun-avatar { width: 72px; height: 72px; background: var(--hijau); border-radius: 36px; display: flex; align-items: center; justify-content: center; font-size: 28px; color: #fff; margin: 0 auto 10px; }
+  .akun-menu { background: var(--kartu); border-radius: var(--radius); margin: 0 14px 10px; overflow: hidden; box-shadow: var(--shadow); }
+  .akun-menu-item { padding: 14px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #f0f4f0; font-size: 14px; color: var(--teks); }
+  .akun-menu-item:last-child { border-bottom: none; }
+  .akun-menu-item .ikon { font-size: 18px; width: 24px; text-align: center; }
+  .akun-menu-item .chevron { margin-left: auto; color: #ccc; }
+
+  /* Demo label */
+  .demo-bar { background: #f39c12; padding: 6px; text-align: center; font-size: 11px; font-weight: 700; color: #fff; letter-spacing: 1px; }
+
+  /* Divider */
+  .divider { height: 1px; background: #e8f0e8; margin: 4px 14px; }
+
+  /* Empty state */
+  .empty-state { padding: 40px 20px; text-align: center; }
+  .empty-state .ikon { font-size: 48px; margin-bottom: 12px; }
+  .empty-state p { font-size: 14px; color: var(--teks2); }
+
+  /* Loading state */
+  .skeleton { background: linear-gradient(90deg, #e0e8e0 25%, #f0f4f0 50%, #e0e8e0 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 8px; }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+  /* Tour guide spesial */
+  .guide-kartu { background: var(--kartu); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); display: flex; gap: 12px; }
+  .guide-avatar { width: 60px; height: 60px; border-radius: 30px; object-fit: cover; flex-shrink: 0; }
+  .guide-body { flex: 1; }
+  .guide-body h4 { font-size: 14px; font-weight: 700; color: var(--teks); }
+  .guide-body .bahasa { font-size: 11px; color: var(--teks2); margin: 2px 0 4px; }
+  .guide-body .pengalaman { font-size: 11px; background: #eef1ff; color: var(--hijau); border-radius: 10px; padding: 2px 8px; display: inline-block; }
+  .guide-body .harga-guide { font-size: 13px; color: var(--hijau); font-weight: 700; margin-top: 4px; }
+
+  /* Spacer */
+  .sp8 { height: 8px; }
+  .sp16 { height: 16px; }
+
+  /* Tolak form */
+  .tolak-box { background: #fdecea; border-radius: 12px; padding: 14px; margin: 10px 0; }
+</style>
+</head>
+<body>
+
+<h1 class="judul-halaman">🏔️ Sinergi Pariwisata Garut — Pratinjau Aplikasi Android</h1>
+<p class="subjudul">Tahap 1 · Data contoh · Semua layar scrollable · Klik nav bawah untuk pindah layar</p>
+
+<!-- ============================================================ -->
+<!-- LAYAR 1: BERANDA WISATAWAN -->
+<!-- ============================================================ -->
+<div class="phone">
+  <div class="phone-label">📱 BERANDA – Wisatawan</div>
+  <div class="screen" id="s-beranda">
+    <div class="demo-bar">● DEMO MODE</div>
+    <div class="statusbar"><span>09:41</span><span>🔋 92%</span></div>
+    <div class="appbar">
+      <h2>Halo, Budi 👋</h2>
+      <p>Jelajahi wisata terbaik Garut</p>
+      <div class="searchbar">
+        <span>🔍</span>
+        <input placeholder="Cari wisata, penginapan, guide..." readonly>
+      </div>
+    </div>
+    <div class="layanan-grid">
+      <div class="layanan-kartu">
+        <div class="ikon">🏔️</div>
+        <span>Wisata</span>
+      </div>
+      <div class="layanan-kartu">
+        <div class="ikon">🎫</div>
+        <span>Tiket</span>
+      </div>
+      <div class="layanan-kartu">
+        <div class="ikon">🏨</div>
+        <span>Penginapan</span>
+      </div>
+      <div class="layanan-kartu">
+        <div class="ikon">🧭</div>
+        <span>Tour Guide</span>
+      </div>
+    </div>
+    <div class="sec-header">
+      <h3>Rekomendasi Penginapan</h3>
+      <a href="#">Lihat semua</a>
+    </div>
+    <div class="hscroll">
+      <div class="h-kartu">
+        <div style="width:160px;height:90px;background:linear-gradient(135deg,#1a3eeb,#8bc34a);display:flex;align-items:center;justify-content:center;font-size:28px;">🏨</div>
+        <div class="h-kartu-body">
+          <h4>Hotel Cipanas</h4>
+          <div class="lokasi">📍 Cipanas, Garut</div>
+          <div class="harga">Rp350.000/malam</div>
+        </div>
+      </div>
+      <div class="h-kartu">
+        <div style="width:160px;height:90px;background:linear-gradient(135deg,#2b4efb,#1a3eeb);display:flex;align-items:center;justify-content:center;font-size:28px;">🏡</div>
+        <div class="h-kartu-body">
+          <h4>Villa Darajat</h4>
+          <div class="lokasi">📍 Pasirwangi, Garut</div>
+          <div class="harga">Rp500.000/malam</div>
+        </div>
+      </div>
+      <div class="h-kartu">
+        <div style="width:160px;height:90px;background:linear-gradient(135deg,#1a3eeb,#8bc34a);display:flex;align-items:center;justify-content:center;font-size:28px;">🌊</div>
+        <div class="h-kartu-body">
+          <h4>Resort Karanglaut</h4>
+          <div class="lokasi">📍 Pameungpeuk, Garut</div>
+          <div class="harga">Rp420.000/malam</div>
+        </div>
+      </div>
+    </div>
+    <div class="sec-header">
+      <h3>Destinasi Populer</h3>
+      <a href="#">Lihat semua</a>
+    </div>
+    <div class="vlist">
+      <div class="v-kartu">
+        <div style="width:90px;height:90px;background:linear-gradient(135deg,#2b4efb,#6b8afd);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;">🌋</div>
+        <div class="v-kartu-body">
+          <h4>Gunung Papandayan</h4>
+          <div class="lokasi">📍 Cisurupan, Garut</div>
+          <div class="harga">Rp25.000/tiket</div>
+        </div>
+      </div>
+      <div class="v-kartu">
+        <div style="width:90px;height:90px;background:linear-gradient(135deg,#2b4efb,#4a6afd);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;">🏖️</div>
+        <div class="v-kartu-body">
+          <h4>Pantai Santolo</h4>
+          <div class="lokasi">📍 Pameungpeuk, Garut</div>
+          <div class="harga">Rp15.000/tiket</div>
+        </div>
+      </div>
+    </div>
+    <div class="sp16"></div>
+  </div>
+  <div class="bottomnav">
+    <div class="bn-item active"><div class="bn-icon">🏠</div>Beranda</div>
+    <div class="bn-item"><div class="bn-icon">🗺️</div>Jelajah</div>
+    <div class="bn-item"><div class="bn-icon">📋</div>Pesanan</div>
+    <div class="bn-item"><div class="bn-icon">👤</div>Akun</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- LAYAR 2: JELAJAH WISATA -->
+<!-- ============================================================ -->
+<div class="phone">
+  <div class="phone-label">📱 JELAJAH – Wisata & Filter</div>
+  <div class="screen">
+    <div class="demo-bar">● DEMO MODE</div>
+    <div class="statusbar"><span>09:41</span><span>🔋 92%</span></div>
+    <div class="appbar">
+      <h2>Jelajah Wisata</h2>
+      <div class="searchbar">
+        <span>🔍</span>
+        <input placeholder="Nama, lokasi, deskripsi..." readonly>
+      </div>
+    </div>
+    <div class="chip-row">
+      <div class="chip active">Semua</div>
+      <div class="chip">Murah ≤ Rp25rb</div>
+      <div class="chip">Sedang Rp25–50rb</div>
+      <div class="chip">Mahal > Rp50rb</div>
+    </div>
+    <div class="vlist">
+      <div class="v-kartu">
+        <div style="width:90px;height:90px;background:linear-gradient(135deg,#2b4efb,#6b8afd);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;">🌋</div>
+        <div class="v-kartu-body">
+          <h4>Gunung Papandayan</h4>
+          <div class="lokasi">📍 Cisurupan, Garut</div>
+          <div class="harga">Rp25.000/tiket</div>
+          <span class="badge badge-hijau">Murah</span>
+        </div>
+      </div>
+      <div class="v-kartu">
+        <div style="width:90px;height:90px;background:linear-gradient(135deg,#2b4efb,#4a6afd);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;">🏖️</div>
+        <div class="v-kartu-body">
+          <h4>Pantai Santolo</h4>
+          <div class="lokasi">📍 Pameungpeuk, Garut</div>
+          <div class="harga">Rp15.000/tiket</div>
+          <span class="badge badge-hijau">Murah</span>
+        </div>
+      </div>
+      <div class="v-kartu">
+        <div style="width:90px;height:90px;background:linear-gradient(135deg,#1a3eeb,#2b4efb);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;">🏞️</div>
+        <div class="v-kartu-body">
+          <h4>Situ Bagendit</h4>
+          <div class="lokasi">📍 Banyuresmi, Garut</div>
+          <div class="harga">Rp30.000/tiket</div>
+          <span class="badge badge-kuning">Sedang</span>
+        </div>
+      </div>
+      <div class="v-kartu">
+        <div style="width:90px;height:90px;background:linear-gradient(135deg,#4a6afd,#6b8afd);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;">💧</div>
+        <div class="v-kartu-body">
+          <h4>Curug Orok</h4>
+          <div class="lokasi">📍 Cikajang, Garut</div>
+          <div class="harga">Rp20.000/tiket</div>
+          <span class="badge badge-hijau">Murah</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="bottomnav">
+    <div class="bn-item"><div class="bn-icon">🏠</div>Beranda</div>
+    <div class="bn-item active"><div class="bn-icon">🗺️</div>Jelajah</div>
+    <div class="bn-item"><div class="bn-icon">📋</div>Pesanan</div>
+    <div class="bn-item"><div class="bn-icon">👤</div>Akun</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- LAYAR 3: DETAIL WISATA -->
+<!-- ============================================================ -->
+<div class="phone">
+  <div class="phone-label">📱 DETAIL WISATA + Pesan Tiket</div>
+  <div class="screen">
+    <div class="demo-bar">● DEMO MODE</div>
+    <div class="statusbar"><span>09:41</span><span>🔋 92%</span></div>
+    <div style="position:relative;">
+      <div style="width:375px;height:220px;background:linear-gradient(160deg,#2b4efb,#6b8afd);display:flex;align-items:center;justify-content:center;font-size:72px;">🌋</div>
+      <div style="position:absolute;top:10px;left:10px;background:rgba(0,0,0,.4);border-radius:20px;padding:6px 10px;color:#fff;font-size:14px;">← Kembali</div>
+    </div>
+    <div class="detail-body">
+      <div class="detail-row">
+        <h2>Gunung Papandayan</h2>
+        <span class="badge badge-hijau">Murah</span>
+      </div>
+      <div class="info-row"><span>📍</span><span>Cisurupan, Garut</span></div>
+      <div class="info-row"><span>🎫</span><span>Stok: <strong>87 tiket tersedia</strong></span></div>
+      <div class="info-row"><span>⏰</span><span>Buka: <strong>07:00 – 17:00 WIB</strong></span></div>
+      <div class="detail-harga">Rp25.000 / tiket</div>
+      <p class="detail-desc">Gunung Papandayan adalah salah satu gunung berapi aktif yang terletak di Kabupaten Garut, Jawa Barat. Menawarkan kawah belerang yang menakjubkan, hutan mati, dan edelweis.</p>
+      <div class="form-group">
+        <label>Jumlah Tiket</label>
+        <input type="number" value="2" readonly>
+      </div>
+      <div class="total-box" style="margin-bottom:12px;">
+        <span class="label">Perkiraan Total</span>
+        <span class="nilai">Rp50.000</span>
+      </div>
+      <button class="btn btn-hijau btn-block">Pesan Tiket</button>
+    </div>
+  </div>
+  <div class="bottomnav">
+    <div class="bn-item"><div class="bn-icon">🏠</div>Beranda</div>
+    <div class="bn-item active"><div class="bn-icon">🗺️</div>Jelajah</div>
+    <div class="bn-item"><div class="bn-icon">📋</div>Pesanan</div>
+    <div class="bn-item"><div class="bn-icon">👤</div>Akun</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- LAYAR 4: DETAIL PENGINAPAN -->
+<!-- ============================================================ -->
+<div class="phone">
+  <div class="phone-label">📱 DETAIL PENGINAPAN + Booking</div>
+  <div class="screen">
+    <div class="demo-bar">● DEMO MODE</div>
+    <div class="statusbar"><span>09:41</span><span>🔋 92%</span></div>
+    <div style="position:relative;">
+      <div style="width:375px;height:220px;background:linear-gradient(160deg,#1a3eeb,#2b4efb);display:flex;align-items:center;justify-content:center;font-size:72px;">🏨</div>
+      <div style="position:absolute;top:10px;left:10px;background:rgba(0,0,0,.4);border-radius:20px;padding:6px 10px;color:#fff;font-size:14px;">← Kembali</div>
+    </div>
+    <div class="detail-body">
+      <h2>Hotel Cipanas</h2>
+      <div class="info-row"><span>📍</span><span>Cipanas, Garut</span></div>
+      <div class="info-row"><span>🛏️</span><span>Total kamar: <strong>20 kamar</strong></span></div>
+      <div class="detail-harga">Rp350.000 / malam</div>
+      <div class="fasilitas-row" style="margin:8px 0 12px;">
+        <span class="badge badge-hijau">📶 WiFi</span>
+        <span class="badge badge-hijau">❄️ AC</span>
+        <span class="badge badge-hijau">🏊 Kolam Renang</span>
+        <span class="badge badge-hijau">🅿️ Parkir</span>
+        <span class="badge badge-hijau">🍽️ Restoran</span>
+      </div>
+      <p class="detail-desc">Hotel bintang 3 dengan pemandangan Gunung Guntur. Cocok untuk keluarga dan pasangan. Tersedia paket honeymoon dan family gathering.</p>
+      <div class="form-group">
+        <label>Tanggal Check-in</label>
+        <input type="date" value="2026-12-22" readonly>
+      </div>
+      <div class="form-group">
+        <label>Tanggal Check-out</label>
+        <input type="date" value="2026-12-24" readonly>
+      </div>
+      <div class="form-group">
+        <label>Jumlah Kamar</label>
+        <input type="number" value="1" readonly>
+      </div>
+      <div class="info-box">
+        <p>📅 2 malam × 1 kamar × Rp350.000</p>
+      </div>
+      <div class="total-box" style="margin-bottom:12px;">
+        <span class="label">Perkiraan Total</span>
+        <span class="nilai">Rp700.000</span>
+      </div>
+      <button class="btn btn-hijau btn-block">Cek Ketersediaan & Booking</button>
+    </div>
+  </div>
+  <div class="bottomnav">
+    <div class="bn-item"><div class="bn-icon">🏠</div>Beranda</div>
+    <div class="bn-item active"><div class="bn-icon">🗺️</div>Jelajah</div>
+    <div class="bn-item"><div class="bn-icon">📋</div>Pesanan</div>
+    <div class="bn-item"><div class="bn-icon">👤</div>Akun</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- LAYAR 5: REKOMENDASI K-MEANS -->
+<!-- ============================================================ -->
+<div class="phone">
+  <div class="phone-label">📱 REKOMENDASI PENGINAPAN (K-Means)</div>
+  <div class="screen">
+    <div class="demo-bar">● DEMO MODE</div>
+    <div class="statusbar"><span>09:41</span><span>🔋 92%</span></div>
+    <div class="appbar">
+      <h2>Rekomendasi Penginapan</h2>
+      <p>Sesuaikan dengan kebutuhanmu</p>
+    </div>
+    <div style="padding:14px;">
+      <div class="form-group">
+        <label>Anggaran per Malam (Rp)</label>
+        <input type="number" placeholder="Contoh: 400000" value="400000" readonly>
+      </div>
+      <label style="font-size:12px;font-weight:600;color:var(--teks2);display:block;margin-bottom:8px;">Fasilitas yang Diinginkan</label>
+      <div class="fasilitas-row" style="flex-wrap:wrap;margin-bottom:14px;">
+        <span class="chip active">📶 WiFi</span>
+        <span class="chip active">❄️ AC</span>
+        <span class="chip">🏊 Kolam Renang</span>
+        <span class="chip active">🅿️ Parkir</span>
+        <span class="chip">🍽️ Restoran</span>
+      </div>
+      <button class="btn btn-hijau btn-block" style="margin-bottom:16px;">Cari Rekomendasi</button>
+      <div style="font-size:11px;color:var(--teks2);background:#fff3cd;border-radius:8px;padding:8px 10px;margin-bottom:12px;">
+        ℹ️ Rekomendasi berdasarkan pengelompokan data, bukan AI prediktif. Hasil bisa berbeda dengan preferensi aktual.
+      </div>
+    </div>
+    <div class="sec-header"><h3>Hasil Rekomendasi</h3><span style="font-size:11px;color:var(--teks2);">3 penginapan ditemukan</span></div>
+    <div class="vlist">
+      <div class="v-kartu">
+        <div style="width:90px;height:90px;background:linear-gradient(135deg,#2b4efb,#4a6afd);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;">🏨</div>
+        <div class="v-kartu-body">
+          <h4>Hotel Cipanas</h4>
+          <div class="lokasi">📍 Cipanas, Garut</div>
+          <div class="harga">Rp350.000/malam</div>
+          <div style="font-size:10px;color:var(--teks2);margin-top:3px;">📶 WiFi • ❄️ AC • 🅿️ Parkir</div>
+        </div>
+      </div>
+      <div class="v-kartu">
+        <div style="width:90px;height:90px;background:linear-gradient(135deg,#2b4efb,#1a3eeb);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;">🏡</div>
+        <div class="v-kartu-body">
+          <h4>Villa Darajat</h4>
+          <div class="lokasi">📍 Pasirwangi, Garut</div>
+          <div class="harga">Rp500.000/malam</div>
+          <div style="font-size:10px;color:var(--teks2);margin-top:3px;">📶 WiFi • ❄️ AC • 🅿️ Parkir • 🍽️ Resto</div>
+        </div>
+      </div>
+    </div>
+    <div class="sp16"></div>
+  </div>
+  <div class="bottomnav">
+    <div class="bn-item active"><div class="bn-icon">🏠</div>Beranda</div>
+    <div class="bn-item"><div class="bn-icon">🗺️</div>Jelajah</div>
+    <div class="bn-item"><div class="bn-icon">📋</div>Pesanan</div>
+    <div class="bn-item"><div class="bn-icon">👤</div>Akun</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- LAYAR 6: TOUR GUIDE -->
+<!-- ============================================================ -->
+<div class="phone">
+  <div class="phone-label">📱 TOUR GUIDE – Daftar & Detail</div>
+  <div class="screen">
+    <div class="demo-bar">● DEMO MODE</div>
+    <div class="statusbar"><span>09:41</span><span>🔋 92%</span></div>
+    <div class="appbar">
+      <h2>Tour Guide</h2>
+      <div class="searchbar">
+        <span>🔍</span>
+        <input placeholder="Cari nama guide..." readonly>
+      </div>
+    </div>
+    <div class="sp8"></div>
+    <div class="vlist">
+      <div class="guide-kartu">
+        <div style="width:60px;height:60px;border-radius:30px;background:linear-gradient(135deg,#2b4efb,#6b8afd);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">👨‍🦯</div>
+        <div class="guide-body">
+          <h4>Ahmad Fauzi</h4>
+          <div class="bahasa">🌐 Indonesia, English</div>
+          <span class="pengalaman">⭐ 5 tahun pengalaman</span>
+          <div class="harga-guide">Rp200.000 / orang</div>
+        </div>
+      </div>
+      <div class="guide-kartu">
+        <div style="width:60px;height:60px;border-radius:30px;background:linear-gradient(135deg,#2b4efb,#4a6afd);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">👩‍🦯</div>
+        <div class="guide-body">
+          <h4>Siti Nurhaliza</h4>
+          <div class="bahasa">🌐 Indonesia, Sunda</div>
+          <span class="pengalaman">⭐ 3 tahun pengalaman</span>
+          <div class="harga-guide">Rp150.000 / orang</div>
+        </div>
+      </div>
+      <div class="guide-kartu">
+        <div style="width:60px;height:60px;border-radius:30px;background:linear-gradient(135deg,#1a3eeb,#2b4efb);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">👨‍💼</div>
+        <div class="guide-body">
+          <h4>Dedi Mulyadi</h4>
+          <div class="bahasa">🌐 Indonesia, English, Sunda</div>
+          <span class="pengalaman">⭐ 8 tahun pengalaman</span>
+          <div class="harga-guide">Rp300.000 / orang</div>
+        </div>
+      </div>
+    </div>
+    <!-- Detail inline -->
+    <div class="divider"></div>
+    <div style="padding:14px;"><strong style="font-size:13px;color:var(--teks2);">— Detail Ahmad Fauzi —</strong></div>
+    <div style="padding:0 14px;">
+      <div class="info-row"><span>📞</span><span>0812-3456-7890</span></div>
+      <div class="info-row"><span>🌐</span><span>Indonesia, English</span></div>
+      <div class="info-row"><span>⭐</span><span>5 tahun pengalaman</span></div>
+      <p class="detail-desc" style="padding:0;">Guide berpengalaman untuk jalur Papandayan, Cikuray, dan Bagendit. Fasih berbahasa Inggris untuk turis mancanegara.</p>
+      <div class="form-group" style="margin-top:12px;">
+        <label>Tanggal Tur</label>
+        <input type="date" value="2026-12-23" readonly>
+      </div>
+      <div class="form-group">
+        <label>Jumlah Orang</label>
+        <input type="number" value="3" readonly>
+      </div>
+      <div class="form-group">
+        <label>Catatan (opsional)</label>
+        <textarea rows="2" readonly placeholder="Tujuan wisata, kebutuhan khusus..."></textarea>
+      </div>
+      <div class="total-box" style="margin-bottom:12px;">
+        <span class="label">Perkiraan Total (3 orang)</span>
+        <span class="nilai">Rp600.000</span>
+      </div>
+      <button class="btn btn-hijau btn-block">Booking Tour Guide</button>
+    </div>
+    <div class="sp16"></div>
+  </div>
+  <div class="bottomnav">
+    <div class="bn-item"><div class="bn-icon">🏠</div>Beranda</div>
+    <div class="bn-item active"><div class="bn-icon">🗺️</div>Jelajah</div>
+    <div class="bn-item"><div class="bn-icon">📋</div>Pesanan</div>
+    <div class="bn-item"><div class="bn-icon">👤</div>Akun</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- LAYAR 7: PEMBAYARAN -->
+<!-- ============================================================ -->
+<div class="phone">
+  <div class="phone-label">📱 PEMBAYARAN – Upload Bukti</div>
+  <div class="screen">
+    <div class="demo-bar">● DEMO MODE</div>
+    <div class="statusbar"><span>09:41</span><span>🔋 92%</span></div>
+    <div class="appbar"><h2>Pembayaran</h2><p>Selesaikan pesananmu</p></div>
+    <div style="padding:14px;">
+      <div class="order-kartu">
+        <div class="header">
+          <span class="nama">Tiket Gunung Papandayan</span>
+          <span class="badge badge-kuning">Belum Dibayar</span>
+        </div>
+        <div class="detail">📅 21 Des 2026</div>
+        <div class="detail">👥 2 tiket</div>
+        <div class="detail">🎫 #ORD-2024-001</div>
+      </div>
+      <div class="sp8"></div>
+      <div class="info-box">
+        <p><strong>Rekening Tujuan Transfer</strong><br>
+        🏦 BCA – <strong>1234567890</strong><br>
+        a/n Sinergi Pariwisata Garut</p>
+      </div>
+      <div class="form-group">
+        <label>Metode Pembayaran</label>
+        <select>
+          <option>Transfer Bank</option>
+          <option>E-Wallet</option>
+        </select>
+      </div>
+      <div class="total-box" style="margin-bottom:14px;">
+        <div>
+          <div class="label">Total Pembayaran</div>
+          <div style="font-size:11px;opacity:.7;">2 tiket × Rp25.000</div>
+        </div>
+        <span class="nilai">Rp50.000</span>
+      </div>
+      <label style="font-size:12px;font-weight:600;color:var(--teks2);display:block;margin-bottom:8px;">Unggah Bukti Pembayaran</label>
+      <div class="upload-area">
+        <div style="font-size:36px;">📸</div>
+        <p>Ketuk untuk memilih foto<br><span style="font-size:11px;">JPG/PNG, maks. 2 MB</span></p>
+      </div>
+      <button class="btn btn-hijau btn-block" style="margin-top:8px;">Kirim Bukti Pembayaran</button>
+      <div style="font-size:11px;color:var(--teks2);text-align:center;margin-top:8px;">Pembayaran otomatis dibatalkan dalam 24 jam jika belum ada bukti</div>
+    </div>
+  </div>
+  <div class="bottomnav">
+    <div class="bn-item"><div class="bn-icon">🏠</div>Beranda</div>
+    <div class="bn-item"><div class="bn-icon">🗺️</div>Jelajah</div>
+    <div class="bn-item active"><div class="bn-icon">📋</div>Pesanan</div>
+    <div class="bn-item"><div class="bn-icon">👤</div>Akun</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- LAYAR 8: DAFTAR PESANAN -->
+<!-- ============================================================ -->
+<div class="phone">
+  <div class="phone-label">📱 PESANAN – Semua Riwayat</div>
+  <div class="screen">
+    <div class="demo-bar">● DEMO MODE</div>
+    <div class="statusbar"><span>09:41</span><span>🔋 92%</span></div>
+    <div class="appbar"><h2>Pesanan Saya</h2></div>
+    <div class="chip-row">
+      <div class="chip active">Semua</div>
+      <div class="chip">Belum Dibayar</div>
+      <div class="chip">Menunggu</div>
+      <div class="chip">Lunas</div>
+      <div class="chip">Dibatalkan</div>
+    </div>
+    <div class="vlist">
+      <div class="order-kartu">
+        <div class="header">
+          <span class="nama">Tiket Papandayan</span>
+          <span class="badge badge-hijau">Lunas ✓</span>
+        </div>
+        <div class="detail">🎫 Tiket • 21 Des 2026 • 2 tiket</div>
+        <div class="footer">
+          <span style="font-size:14px;font-weight:700;color:var(--hijau);">Rp50.000</span>
+          <button class="btn btn-hijau btn-sm">Lihat E-Tiket</button>
+        </div>
+      </div>
+      <div class="order-kartu">
+        <div class="header">
+          <span class="nama">Hotel Cipanas</span>
+          <span class="badge badge-kuning">Menunggu Konfirmasi</span>
+        </div>
+        <div class="detail">🏨 Penginapan • 22–24 Des 2026 • 1 kamar</div>
+        <div class="footer">
+          <span style="font-size:14px;font-weight:700;color:var(--hijau);">Rp700.000</span>
+          <button class="btn btn-outline btn-sm">Lihat Detail</button>
+        </div>
+      </div>
+      <div class="order-kartu">
+        <div class="header">
+          <span class="nama">Ahmad Fauzi</span>
+          <span class="badge badge-merah">Belum Dibayar</span>
+        </div>
+        <div class="detail">🧭 Tour Guide • 23 Des 2026 • 3 orang</div>
+        <div class="footer">
+          <span style="font-size:14px;font-weight:700;color:var(--hijau);">Rp600.000</span>
+          <button class="btn btn-hijau btn-sm">Bayar Sekarang</button>
+        </div>
+      </div>
+      <div class="order-kartu">
+        <div class="header">
+          <span class="nama">Pantai Santolo</span>
+          <span class="badge" style="background:#f0f0f0;color:#888;">Dibatalkan</span>
+        </div>
+        <div class="detail">🎫 Tiket • 15 Des 2026 • 1 tiket</div>
+        <div class="footer">
+          <span style="font-size:14px;font-weight:700;color:#aaa;text-decoration:line-through;">Rp15.000</span>
+          <span style="font-size:11px;color:var(--merah);">Waktu habis</span>
+        </div>
+      </div>
+    </div>
+    <div class="sp16"></div>
+  </div>
+  <div class="bottomnav">
+    <div class="bn-item"><div class="bn-icon">🏠</div>Beranda</div>
+    <div class="bn-item"><div class="bn-icon">🗺️</div>Jelajah</div>
+    <div class="bn-item active"><div class="bn-icon">📋</div>Pesanan</div>
+    <div class="bn-item"><div class="bn-icon">👤</div>Akun</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- LAYAR 9: E-TIKET -->
+<!-- ============================================================ -->
+<div class="phone">
+  <div class="phone-label">📱 E-TIKET (hanya status Lunas)</div>
+  <div class="screen">
+    <div class="demo-bar">● DEMO MODE</div>
+    <div class="statusbar"><span>09:41</span><span>🔋 92%</span></div>
+    <div class="appbar"><h2>E-Tiket</h2><p>Tunjukkan saat masuk</p></div>
+    <div class="etiket-box">
+      <div class="etiket-header">
+        <div style="font-size:11px;color:var(--teks2);margin-bottom:4px;">TIKET MASUK RESMI</div>
+        <h3>Gunung Papandayan</h3>
+        <div class="kode">A7K-29FX</div>
+        <span class="badge badge-hijau" style="margin-top:6px;">✓ LUNAS</span>
+      </div>
+      <div class="etiket-row"><span>Nama Pemesan</span><span>Budi Santoso</span></div>
+      <div class="etiket-row"><span>Tanggal Kunjungan</span><span>21 Des 2026</span></div>
+      <div class="etiket-row"><span>Jumlah Tiket</span><span>2 orang</span></div>
+      <div class="etiket-row"><span>Total Bayar</span><span>Rp50.000</span></div>
+      <div class="etiket-row"><span>Lokasi</span><span>Cisurupan, Garut</span></div>
+      <div class="qr-box">
+        <div class="qr">QR Code</div>
+        <div style="font-size:11px;color:var(--teks2);margin-top:6px;">Scan untuk verifikasi</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <button class="btn btn-outline btn-sm" style="flex:1;">📤 Bagikan</button>
+        <button class="btn btn-hijau btn-sm" style="flex:1;">⬇️ Simpan PDF</button>
+      </div>
+    </div>
+    <div class="sp16"></div>
+  </div>
+  <div class="bottomnav">
+    <div class="bn-item"><div class="bn-icon">🏠</div>Beranda</div>
+    <div class="bn-item"><div class="bn-icon">🗺️</div>Jelajah</div>
+    <div class="bn-item active"><div class="bn-icon">📋</div>Pesanan</div>
+    <div class="bn-item"><div class="bn-icon">👤</div>Akun</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- LAYAR 10: AKUN -->
+<!-- ============================================================ -->
+<div class="phone">
+  <div class="phone-label">📱 AKUN – Profil & Pengaturan</div>
+  <div class="screen">
+    <div class="demo-bar">● DEMO MODE</div>
+    <div class="statusbar"><span>09:41</span><span>🔋 92%</span></div>
+    <div class="appbar" style="text-align:center;padding:20px 16px;">
+      <div class="akun-avatar">👤</div>
+      <h2>Budi Santoso</h2>
+      <p style="margin-top:4px;">budi@email.com · 081234567890</p>
+    </div>
+    <div class="sp8"></div>
+    <div class="akun-menu">
+      <div class="akun-menu-item"><span class="ikon">📋</span><span>Riwayat Pesanan</span><span class="chevron">›</span></div>
+      <div class="akun-menu-item"><span class="ikon">🌐</span><span>Bahasa / Language</span><span style="margin-left:auto;font-size:12px;color:var(--hijau);">Indonesia</span></div>
+      <div class="akun-menu-item"><span class="ikon">🔒</span><span>Ubah Kata Sandi</span><span class="chevron">›</span></div>
+      <div class="akun-menu-item"><span class="ikon">📞</span><span>Hubungi Kami</span><span class="chevron">›</span></div>
+    </div>
+    <div class="akun-menu">
+      <div class="akun-menu-item" style="color:var(--merah);"><span class="ikon">🚪</span><span>Keluar</span></div>
+    </div>
+    <div style="text-align:center;padding:16px;font-size:11px;color:var(--teks2);">Sinergi Pariwisata Garut v1.0.0</div>
+  </div>
+  <div class="bottomnav">
+    <div class="bn-item"><div class="bn-icon">🏠</div>Beranda</div>
+    <div class="bn-item"><div class="bn-icon">🗺️</div>Jelajah</div>
+    <div class="bn-item"><div class="bn-icon">📋</div>Pesanan</div>
+    <div class="bn-item active"><div class="bn-icon">👤</div>Akun</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- LAYAR 11: LOGIN -->
+<!-- ============================================================ -->
+<div class="phone">
+  <div class="phone-label">📱 LOGIN</div>
+  <div class="screen login-screen">
+    <div class="demo-bar">● DEMO MODE</div>
+    <div class="statusbar" style="background:var(--hijau);"><span>09:41</span><span>🔋 92%</span></div>
+    <div class="login-hero">
+      <div style="font-size:48px;margin-bottom:10px;">🏔️</div>
+      <h2>Sinergi Pariwisata Garut</h2>
+      <p>Jelajahi wisata terbaik Garut bersama kami</p>
+    </div>
+    <div class="login-form">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="email@contoh.com" readonly>
+      </div>
+      <div class="form-group">
+        <label>Kata Sandi</label>
+        <input type="password" placeholder="••••••••" readonly>
+      </div>
+      <button class="btn btn-hijau btn-block" style="margin-top:4px;">Masuk</button>
+      <div style="text-align:center;margin:16px 0;font-size:13px;color:var(--teks2);">Belum punya akun?</div>
+      <button class="btn btn-outline btn-block">Daftar Sekarang</button>
+      <div style="text-align:center;margin-top:20px;padding:12px;background:#eef1ff;border-radius:12px;font-size:12px;color:var(--teks2);">
+        <strong>Demo:</strong> wisatawan@demo.com / demo123<br>
+        <span style="font-size:11px;">admin@demo.com • pemilik@demo.com • guide@demo.com</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- LAYAR 12: ADMIN DASHBOARD -->
+<!-- ============================================================ -->
+<div class="phone">
+  <div class="phone-label">📱 ADMIN – Dashboard</div>
+  <div class="screen">
+    <div class="demo-bar">● DEMO MODE</div>
+    <div class="statusbar"><span>09:41</span><span>🔋 92%</span></div>
+    <div class="appbar"><h2>Dashboard Admin</h2><p>21 Des 2026</p></div>
+    <div class="stat-grid">
+      <div class="stat-kartu">
+        <div class="angka">42</div>
+        <div class="label">Total Transaksi</div>
+      </div>
+      <div class="stat-kartu">
+        <div class="angka" style="color:var(--kuning);">7</div>
+        <div class="label">Menunggu Konfirmasi</div>
+      </div>
+      <div class="stat-kartu">
+        <div class="angka">28</div>
+        <div class="label">Transaksi Lunas</div>
+      </div>
+      <div class="stat-kartu">
+        <div class="angka" style="color:var(--merah);">5</div>
+        <div class="label">Dibatalkan</div>
+      </div>
+      <div class="stat-kartu full">
+        <div class="label">Total Pendapatan</div>
+        <div class="angka" style="font-size:22px;">Rp12.750.000</div>
+        <div style="font-size:11px;color:var(--teks2);margin-top:4px;">Tiket: Rp3.2jt • Hotel: Rp7.5jt • Guide: Rp2.05jt</div>
+      </div>
+    </div>
+    <div class="sec-header"><h3>Antrean Konfirmasi</h3></div>
+    <div class="vlist">
+      <div class="konfirmasi-kartu">
+        <div class="header" style="display:flex;justify-content:space-between;margin-bottom:6px;">
+          <strong style="font-size:14px;">Hotel Cipanas</strong>
+          <span class="badge badge-kuning">Menunggu</span>
+        </div>
+        <div style="font-size:12px;color:var(--teks2);">👤 Budi Santoso • 🏨 1 kamar × 2 malam</div>
+        <div style="font-size:12px;color:var(--teks2);">💰 Rp700.000 • Transfer Bank</div>
+        <div style="width:100%;height:100px;background:linear-gradient(135deg,#e8f5e9,#c8d0ff);border-radius:10px;display:flex;align-items:center;justify-content:center;margin:8px 0;font-size:12px;color:var(--teks2);">📄 Bukti Pembayaran (klik untuk buka)</div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-hijau btn-sm" style="flex:1;">✓ Konfirmasi Lunas</button>
+          <button class="btn btn-merah btn-sm" style="flex:1;">✗ Tolak</button>
+        </div>
+      </div>
+      <div class="konfirmasi-kartu">
+        <div class="header" style="display:flex;justify-content:space-between;margin-bottom:6px;">
+          <strong style="font-size:14px;">Tiket Papandayan</strong>
+          <span class="badge badge-kuning">Menunggu</span>
+        </div>
+        <div style="font-size:12px;color:var(--teks2);">👤 Sari Dewi • 🎫 3 tiket</div>
+        <div style="font-size:12px;color:var(--teks2);">💰 Rp75.000 • E-Wallet</div>
+        <div style="width:100%;height:100px;background:linear-gradient(135deg,#e8f5e9,#c8d0ff);border-radius:10px;display:flex;align-items:center;justify-content:center;margin:8px 0;font-size:12px;color:var(--teks2);">📄 Bukti Pembayaran</div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-hijau btn-sm" style="flex:1;">✓ Konfirmasi Lunas</button>
+          <button class="btn btn-merah btn-sm" style="flex:1;">✗ Tolak</button>
+        </div>
+      </div>
+    </div>
+    <div class="sp16"></div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- LAYAR 13: ADMIN TOLAK + KELOLA PENGELOLA -->
+<!-- ============================================================ -->
+<div class="phone">
+  <div class="phone-label">📱 ADMIN – Tolak Bukti & Kelola Akun</div>
+  <div class="screen">
+    <div class="demo-bar">● DEMO MODE</div>
+    <div class="statusbar"><span>09:41</span><span>🔋 92%</span></div>
+    <div class="appbar"><h2>Kelola Pengelola</h2><p>Persetujuan akun baru</p></div>
+    <div class="vlist" style="margin-top:14px;">
+      <div class="konfirmasi-kartu">
+        <div style="font-size:13px;font-weight:700;color:var(--teks);margin-bottom:8px;">Tolak Bukti Pembayaran</div>
+        <div style="font-size:12px;color:var(--teks2);margin-bottom:8px;">Tour Guide Ahmad Fauzi · Budi Santoso · Rp600.000</div>
+        <div class="tolak-box">
+          <div style="font-size:12px;font-weight:700;color:var(--merah);margin-bottom:6px;">Alasan Penolakan</div>
+          <input style="width:100%;padding:8px;border:1.5px solid #f5c6cb;border-radius:8px;font-size:13px;" value="Bukti tidak terbaca, harap unggah ulang" readonly>
+        </div>
+        <button class="btn btn-merah btn-sm btn-block">Kirim Penolakan</button>
+        <div style="font-size:11px;color:var(--teks2);margin-top:6px;">Status kembali ke "Belum Dibayar" dan wisatawan bisa unggah ulang</div>
+      </div>
+    </div>
+    <div class="sec-header" style="margin-top:8px;"><h3>Akun Pengelola Baru</h3></div>
+    <div class="vlist">
+      <div class="konfirmasi-kartu">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+          <strong>Rudi Hermawan</strong>
+          <span class="badge badge-kuning">Menunggu Approval</span>
+        </div>
+        <div style="font-size:12px;color:var(--teks2);">📧 rudi@email.com • Peran: Pemilik Penginapan</div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button class="btn btn-hijau btn-sm" style="flex:1;">✓ Setujui</button>
+          <button class="btn btn-merah btn-sm" style="flex:1;">✗ Tolak</button>
+        </div>
+      </div>
+      <div class="konfirmasi-kartu">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+          <strong>Maya Sari</strong>
+          <span class="badge badge-kuning">Menunggu Approval</span>
+        </div>
+        <div style="font-size:12px;color:var(--teks2);">📧 maya@email.com • Peran: Pemilik Wisata</div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button class="btn btn-hijau btn-sm" style="flex:1;">✓ Setujui</button>
+          <button class="btn btn-merah btn-sm" style="flex:1;">✗ Tolak</button>
+        </div>
+      </div>
+    </div>
+    <div class="sp16"></div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- LAYAR 14: DASHBOARD PEMILIK WISATA -->
+<!-- ============================================================ -->
+<div class="phone">
+  <div class="phone-label">📱 PEMILIK WISATA – Kelola Data</div>
+  <div class="screen">
+    <div class="demo-bar">● DEMO MODE</div>
+    <div class="statusbar"><span>09:41</span><span>🔋 92%</span></div>
+    <div class="appbar"><h2>Data Wisata Saya</h2><p>Kelola destinasi wisata</p></div>
+    <div style="padding:14px 14px 0;display:flex;justify-content:flex-end;">
+      <button class="btn btn-hijau btn-sm">+ Tambah Wisata</button>
+    </div>
+    <div class="vlist" style="margin-top:10px;">
+      <div class="data-kartu">
+        <div style="width:70px;height:70px;background:linear-gradient(135deg,#2b4efb,#6b8afd);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;">🌋</div>
+        <div class="data-kartu-body">
+          <h4>Gunung Papandayan</h4>
+          <div class="sub">📍 Cisurupan • Rp25.000 • Stok: 87</div>
+          <div class="action-row">
+            <button class="btn btn-outline btn-sm">✏️ Edit</button>
+            <button class="btn btn-merah btn-sm">🗑️ Hapus</button>
+          </div>
+        </div>
+      </div>
+      <div class="data-kartu">
+        <div style="width:70px;height:70px;background:linear-gradient(135deg,#2b4efb,#4a6afd);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;">🏖️</div>
+        <div class="data-kartu-body">
+          <h4>Pantai Santolo</h4>
+          <div class="sub">📍 Pameungpeuk • Rp15.000 • Stok: 150</div>
+          <div class="action-row">
+            <button class="btn btn-outline btn-sm">✏️ Edit</button>
+            <button class="btn btn-merah btn-sm">🗑️ Hapus</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sec-header" style="margin-top:8px;"><h3>Pesanan Masuk</h3></div>
+    <div class="vlist">
+      <div class="order-kartu">
+        <div class="header">
+          <span class="nama">Budi Santoso</span>
+          <span class="badge badge-kuning">Menunggu Konfirmasi</span>
+        </div>
+        <div class="detail">🌋 Papandayan • 2 tiket • 21 Des 2026</div>
+        <div class="footer">
+          <span style="font-size:14px;font-weight:700;color:var(--hijau);">Rp50.000</span>
+          <span style="font-size:11px;color:var(--teks2);">Hanya lihat</span>
+        </div>
+      </div>
+    </div>
+    <div class="sp16"></div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- LAYAR 15: FORM TAMBAH/EDIT (Pemilik) -->
+<!-- ============================================================ -->
+<div class="phone">
+  <div class="phone-label">📱 FORM TAMBAH WISATA</div>
+  <div class="screen">
+    <div class="demo-bar">● DEMO MODE</div>
+    <div class="statusbar"><span>09:41</span><span>🔋 92%</span></div>
+    <div class="appbar"><h2>Tambah Wisata Baru</h2></div>
+    <div style="padding:16px;">
+      <div class="form-group">
+        <label>Nama Wisata *</label>
+        <input placeholder="Contoh: Curug Orok" readonly>
+      </div>
+      <div class="form-group">
+        <label>Lokasi *</label>
+        <input placeholder="Contoh: Cikajang, Garut" readonly>
+      </div>
+      <div class="form-group">
+        <label>Harga Tiket (Rp) *</label>
+        <input type="number" placeholder="20000" readonly>
+      </div>
+      <div class="form-group">
+        <label>Stok Tiket *</label>
+        <input type="number" placeholder="100" readonly>
+      </div>
+      <div class="form-group">
+        <label>Deskripsi</label>
+        <textarea rows="3" placeholder="Deskripsi singkat tentang tempat wisata..." readonly></textarea>
+      </div>
+      <label style="font-size:12px;font-weight:600;color:var(--teks2);display:block;margin-bottom:8px;">Foto Wisata</label>
+      <div class="upload-area" style="margin-bottom:16px;">
+        <div style="font-size:36px;">🖼️</div>
+        <p>Ketuk untuk memilih foto<br><span style="font-size:11px;">Maks. 2 MB, akan dikompresi otomatis</span></p>
+      </div>
+      <button class="btn btn-hijau btn-block">Simpan Wisata</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- LAYAR 16: KEADAAN MEMUAT / KOSONG / GAGAL -->
+<!-- ============================================================ -->
+<div class="phone">
+  <div class="phone-label">📱 STATE: Memuat / Kosong / Gagal / Offline</div>
+  <div class="screen">
+    <div class="demo-bar">● DEMO MODE</div>
+    <div class="statusbar"><span>09:41</span><span>🔋 92%</span></div>
+    <div class="appbar"><h2>Status Layar</h2></div>
+
+    <div class="sec-header"><h3>⏳ Memuat...</h3></div>
+    <div style="padding:0 14px;">
+      <div style="display:flex;gap:10px;margin-bottom:10px;">
+        <div class="skeleton" style="width:90px;height:90px;border-radius:10px;"></div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:6px;padding:6px 0;">
+          <div class="skeleton" style="height:14px;border-radius:4px;width:70%;"></div>
+          <div class="skeleton" style="height:11px;border-radius:4px;width:50%;"></div>
+          <div class="skeleton" style="height:13px;border-radius:4px;width:40%;"></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-bottom:10px;">
+        <div class="skeleton" style="width:90px;height:90px;border-radius:10px;"></div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:6px;padding:6px 0;">
+          <div class="skeleton" style="height:14px;border-radius:4px;width:65%;"></div>
+          <div class="skeleton" style="height:11px;border-radius:4px;width:45%;"></div>
+          <div class="skeleton" style="height:13px;border-radius:4px;width:35%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-header"><h3>📭 Kosong</h3></div>
+    <div class="empty-state">
+      <div class="ikon">📋</div>
+      <p>Belum ada pesanan<br><span style="font-size:12px;">Yuk mulai jelajah wisata Garut!</span></p>
+      <button class="btn btn-hijau btn-sm" style="margin-top:12px;">Jelajah Sekarang</button>
+    </div>
+
+    <div class="sec-header"><h3>❌ Gagal</h3></div>
+    <div class="empty-state">
+      <div class="ikon">🌐</div>
+      <p>Gagal memuat data<br><span style="font-size:12px;">Periksa koneksi internetmu</span></p>
+      <button class="btn btn-outline btn-sm" style="margin-top:12px;">🔄 Coba Lagi</button>
+    </div>
+
+    <div class="sec-header"><h3>📡 Offline</h3></div>
+    <div style="background:#fff3cd;margin:0 14px 14px;padding:12px;border-radius:12px;">
+      <div style="font-size:13px;font-weight:700;color:#856404;">📡 Tanpa Koneksi</div>
+      <div style="font-size:12px;color:#856404;margin-top:4px;">Menampilkan data terakhir. Booking & pembayaran membutuhkan internet.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- LAYAR 17: BUKTI BOOKING PENGINAPAN -->
+<!-- ============================================================ -->
+<div class="phone">
+  <div class="phone-label">📱 BUKTI BOOKING PENGINAPAN</div>
+  <div class="screen">
+    <div class="demo-bar">● DEMO MODE</div>
+    <div class="statusbar"><span>09:41</span><span>🔋 92%</span></div>
+    <div class="appbar"><h2>Bukti Booking</h2><p>Simpan sebagai konfirmasi</p></div>
+    <div class="etiket-box">
+      <div class="etiket-header">
+        <div style="font-size:11px;color:var(--teks2);margin-bottom:4px;">KONFIRMASI BOOKING PENGINAPAN</div>
+        <h3>Hotel Cipanas</h3>
+        <div class="kode">HT-B9X2</div>
+        <span class="badge badge-hijau" style="margin-top:6px;">✓ LUNAS</span>
+      </div>
+      <div class="etiket-row"><span>Nama Pemesan</span><span>Budi Santoso</span></div>
+      <div class="etiket-row"><span>Check-in</span><span>22 Des 2026</span></div>
+      <div class="etiket-row"><span>Check-out</span><span>24 Des 2026</span></div>
+      <div class="etiket-row"><span>Jumlah Kamar</span><span>1 kamar</span></div>
+      <div class="etiket-row"><span>Jumlah Malam</span><span>2 malam</span></div>
+      <div class="etiket-row"><span>Total Bayar</span><span>Rp700.000</span></div>
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <button class="btn btn-outline btn-sm" style="flex:1;">📤 Bagikan</button>
+        <button class="btn btn-hijau btn-sm" style="flex:1;">⬇️ Simpan PDF</button>
+      </div>
+    </div>
+    <div class="sp16"></div>
+  </div>
+  <div class="bottomnav">
+    <div class="bn-item"><div class="bn-icon">🏠</div>Beranda</div>
+    <div class="bn-item"><div class="bn-icon">🗺️</div>Jelajah</div>
+    <div class="bn-item active"><div class="bn-icon">📋</div>Pesanan</div>
+    <div class="bn-item"><div class="bn-icon">👤</div>Akun</div>
+  </div>
+</div>
+
+</body>
+</html>
