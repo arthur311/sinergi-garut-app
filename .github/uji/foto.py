@@ -13,7 +13,7 @@ def layar():
         except ET.ParseError: time.sleep(2)
     return []
 def cari(pola,kelas=None):
-    c=[n for n in layar() if re.search(pola,n[0]+' '+(n[1] or '')) and (not kelas or kelas in n[2])]
+    c=[n for n in layar() if (re.search(pola,n[0]) or re.search(pola,n[1] or '')) and (not kelas or kelas in n[2])]
     return min(c,key=lambda n:(n[3][2]-n[3][0])*(n[3][3]-n[3][1])) if c else None
 L,T=map(int,re.findall(r'(\d+)x(\d+)',sh('wm size'))[-1])
 def tap(pola,gulir=8,kelas=None,tunggu=2.0):
