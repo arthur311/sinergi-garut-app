@@ -180,7 +180,14 @@ void main() {
         await t.pumpAndSettle();
         final teks = t.widgetList<Text>(find.byType(Text)).map((w) => w.data ?? w.textSpan?.toPlainText() ?? '').join('\n');
         if (en) {
-          final sisa = RegExp(r'\b(yang|untuk|tidak|belum|sudah|pesanan|bayar|masuk|keluar|daftar|lihat|semua|tanggal|jumlah|menunggu|lunas|simpan|hapus|ubah|tambah|pilih|akun|beranda|jelajah|kembali|bukti|isi|wajib|kata sandi|stok|kode)\b', caseSensitive: false).allMatches(teks.replaceAll(RegExp('Penginapan nyaman.*|Wisata gunung.*|Cocok untuk.*|Penginapan dekat.*'), '')).map((m) => m[0]);
+          // Isi data (deskripsi, fasilitas) memang berbahasa Indonesia, jadi tidak ikut diperiksa.
+          var label = teks;
+          for (final x in g.item) {
+            for (final d in [x.deskripsi, x.fasilitas, x.pengalaman, x.nama]) {
+              if (d.isNotEmpty) label = label.replaceAll(d, '');
+            }
+          }
+          final sisa = RegExp(r'\b(yang|untuk|tidak|belum|sudah|pesanan|bayar|masuk|keluar|daftar|lihat|semua|tanggal|jumlah|menunggu|lunas|simpan|hapus|ubah|tambah|pilih|akun|beranda|jelajah|kembali|bukti|isi|wajib|kata sandi|stok|kode)\b', caseSensitive: false).allMatches(label).map((m) => m[0]);
           expect(sisa, isEmpty, reason: s);
         }
         expect(teks, isNot(matches(RegExp(r'\bnull\b|NaN'))), reason: s);
