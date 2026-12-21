@@ -27,6 +27,8 @@ Future<(Gudang, Jam, Memori)> gudangBaru() async {
 }
 
 void ukuran(WidgetTester t, double l, double p, [double huruf = 1]) {
+  // Ketukan yang tertutup elemen lain dianggap gagal, bukan sekadar peringatan.
+  WidgetController.hitTestWarningShouldBeFatal = true;
   t.view.devicePixelRatio = 1;
   t.view.physicalSize = Size(l, p);
   t.platformDispatcher.textScaleFactorTestValue = huruf;
@@ -47,7 +49,7 @@ Finder k(String s) => find.byKey(Key(s));
 /// Ketuk setelah digulir sampai terlihat. Gagal bila tidak benar-benar bisa diketuk.
 Future<void> ketuk(WidgetTester t, Finder f) async {
   await t.pump();
-  if (f.evaluate().isEmpty) await t.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).hitTestable().last);
+  if (f.evaluate().isEmpty) await t.scrollUntilVisible(f, 200, scrollable: find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down).first);
   await t.ensureVisible(f.first);
   await t.pumpAndSettle();
   await t.tap(f.first);

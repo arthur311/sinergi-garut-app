@@ -32,7 +32,7 @@ class Gambar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget kosong(_, __, ___) => Container(
+    Widget kosong(_, _, _) => Container(
           width: lebar,
           height: tinggi,
           color: hijauLembut,
@@ -336,7 +336,7 @@ class KartuItem extends StatelessWidget {
             ),
           ]),
         ),
-        if (bawah != null) bawah!,
+        ?bawah,
       ]),
     );
   }

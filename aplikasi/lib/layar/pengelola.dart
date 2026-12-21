@@ -56,6 +56,7 @@ class HalamanForm extends StatefulWidget {
 
 class _HalamanFormState extends State<HalamanForm> {
   final _c = <String, TextEditingController>{};
+  final _letak = <String, GlobalKey>{};
   String _foto = '';
   var _g = <String, String>{};
 
@@ -80,7 +81,7 @@ class _HalamanFormState extends State<HalamanForm> {
   Widget build(BuildContext context) {
     final g = Lingkup.of(context), j = g.peran?.kelola, x = widget.id == null ? null : g.cari(widget.id!);
     if (j == null || (widget.id != null && x?.pemilik != g.aku?.id)) return const TidakAda();
-    Widget isi(String k, String l, {bool angka = false, String? b, int baris = 1, TextInputType? papan}) => Isian(k, l, _c[k]!, galat: _g[k], angka: angka, bantuan: b, baris: baris, papan: papan);
+    Widget isi(String k, String l, {bool angka = false, String? b, int baris = 1, TextInputType? papan}) => KeyedSubtree(key: _letak.putIfAbsent(k, GlobalKey.new), child: Isian(k, l, _c[k]!, galat: _g[k], angka: angka, bantuan: b, baris: baris, papan: papan));
     return Scaffold(
       appBar: AppBar(title: Text(x == null ? _tambah(j) : tr('Ubah data', 'Edit data'))),
       body: SingleChildScrollView(
@@ -98,8 +99,10 @@ class _HalamanFormState extends State<HalamanForm> {
             onPressed: () {
               final r = g.simpanItem(x, {for (final e in _c.entries) e.key: e.value.text, 'foto': _foto});
               if (r.isNotEmpty) {
-                kilat(context, tr('Periksa isian yang ditandai merah.', 'Check the fields marked in red.'));
-                return setState(() => _g = r);
+                setState(() => _g = r);
+                final letak = _c.keys.where(r.containsKey).map((k) => _letak[k]?.currentContext).nonNulls.firstOrNull;
+                if (letak != null) Scrollable.ensureVisible(letak, duration: const Duration(milliseconds: 250), alignment: .1);
+                return;
               }
               kilat(context, tr('Data disimpan.', 'Saved.'));
               Navigator.pop(context);

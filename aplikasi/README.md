@@ -1,17 +1,14 @@
-# sinergi_garut
+# Sinergi Garut (uji coba)
 
-A new Flutter project.
+Aplikasi Flutter untuk mencoba alur Sinergi Pariwisata Garut. Tidak memakai server: semua data tersimpan di HP.
 
-## Getting Started
+    flutter pub get
+    flutter test
+    flutter run
 
-This project is a starting point for a Flutter application.
+APK dibangun otomatis oleh GitHub Actions setiap ada perubahan di branch `flutter`
+(tab Actions > pilih proses terbaru > Artifacts > `sinergi-garut-uji-apk`).
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- `lib/inti/gudang.dart`: semua data dan aturan bisnis. Saat server sudah ada, bagian ini yang diganti dengan panggilan API.
+- `lib/layar/`: layar per peran.
+- `android/app/uji-coba.p12`: kunci tanda tangan khusus uji coba. Buat kunci baru yang dirahasiakan untuk rilis.
